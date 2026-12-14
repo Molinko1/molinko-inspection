@@ -132,7 +132,7 @@ html+='</div>';
 html+='</div>';
 section('ROAD TEST & DIAGNOSTICS',[['Road test',val('road')],['Diagnostic scan',val('scan')]]);
 [['Fault codes / scan observations','codes'],['Road test observations','roadnotes'],['Major findings','findings'],['Recommended repairs / maintenance','recommendations']].forEach(([label,id])=>{
-html+=`<div class="report-section"><h3>${esc(label.toUpperCase())}</h3><p class="report-paragraph">${esc(val(id)).replace(/\\n/g,'<br>')||'No details recorded.'}</p></div>`;
+html+=`<div class="report-section"><h3>${esc(label.toUpperCase())}</h3><p class="report-paragraph">${esc(val(id)).replace(/\n/g,'<br>')||'No details recorded.'}</p></div>`;
 });
 section('OVERALL ASSESSMENT',[['Overall condition',val('overall')],['Purchase recommendation',val('inspectionType')==='pre'?val('purchase'):'Not applicable'],['Estimated repair cost',val('cost')]]);
 html+=`<div class="report-section"><h3>INSPECTION PHOTOGRAPHS & EVIDENCE</h3><div class="report-photos">${photoData.map((p,i)=>`<figure><img src="${p.data}" alt="Inspection photo ${i+1}"><figcaption>${esc(p.name)}</figcaption></figure>`).join('')||'<p>No photos attached to this report.</p>'}</div></div>`;
