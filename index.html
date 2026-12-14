@@ -39,6 +39,25 @@
 .report-footer strong,.report-footer span,.report-footer small{display:block}
 .report-footer strong{font-size:12px}.report-footer span{font-size:8px;letter-spacing:1px;margin:3px}.report-footer small{font-size:8px;letter-spacing:3px;color:#ddd}
 @media print{
+.report{position:relative}
+.report:after{
+ content:"";
+ position:fixed;
+ left:50%;
+ top:50%;
+ width:310px;
+ height:310px;
+ transform:translate(-50%,-50%);
+ background-image:url("https://raw.githubusercontent.com/Molinko1/molinko-inspection/main/IMG-20260803-WA0014.jpg");
+ background-repeat:no-repeat;
+ background-position:center;
+ background-size:contain;
+ opacity:.075;
+ z-index:20;
+ pointer-events:none;
+}
+}
+@media print{
 @page{size:A4;margin:12mm}
 body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial,Helvetica,sans-serif!important}
 .report-section{break-inside:auto}
