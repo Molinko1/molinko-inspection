@@ -69,7 +69,18 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial
 .report-photos img{width:100%;height:95px;object-fit:cover;border:1px solid #d7dbe1;border-radius:4px}
 }
 @media(max-width:620px){.report-title-band{align-items:flex-start;flex-direction:column}.report-title-band .report-brand-logo{width:64px;height:64px;flex-basis:64px}.report-vehicle{text-align:left}.status-summary{grid-template-columns:1fr 1fr}.report-check-grid{grid-template-columns:1fr}}
-.signature-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.signature-input label{display:block;font-weight:700;font-size:14px;margin:0 0 7px}.signature-pad{display:block;width:100%;height:145px;background:#fff;border:1.5px dashed #9aa3af;border-radius:9px;touch-action:none;cursor:crosshair}.signature-image{display:block;width:100%;height:48px;object-fit:contain;object-position:left bottom;border-bottom:1px solid #555;margin:4px 0}@media(max-width:620px){.signature-input-grid{grid-template-columns:1fr}}</style></head>
+.signature-input-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.signature-input label{display:block;font-weight:700;font-size:14px;margin:0 0 7px}.signature-pad{display:block;width:100%;height:145px;background:#fff;border:1.5px dashed #9aa3af;border-radius:9px;touch-action:none;cursor:crosshair}.signature-image{display:block;width:100%;height:48px;object-fit:contain;object-position:left bottom;border-bottom:1px solid #555;margin:4px 0}@media(max-width:620px){.signature-input-grid{grid-template-columns:1fr}}
+.print-header{background:#17191e;color:#fff;border-bottom:5px solid #d71920;border-radius:7px;padding:13px 16px;gap:16px;align-items:center;min-height:112px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.print-header .print-logo{width:92px;height:92px;object-fit:contain;flex:0 0 92px;background:#08090c;border-radius:7px}
+.print-brand-copy{flex:1;min-width:0}
+.print-header .print-brand-copy h1{font-size:24px;letter-spacing:1px;color:#fff;margin:0 0 3px}
+.print-header .print-brand-copy p{font-size:16px;color:#e1e3e7;margin:0 0 5px}
+.print-header .print-brand-copy span{font-size:8px;letter-spacing:1.4px;color:#f2a4a7;font-weight:bold}
+.print-header .print-tag{color:#fff;font-size:9px;line-height:1.7;text-align:right;max-width:145px;overflow-wrap:anywhere}
+.print-header .print-tag span{color:#e1e3e7}
+@media print{.report .print-header{display:flex!important;visibility:visible!important;position:relative!important;break-inside:avoid!important;background:#17191e!important;color:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.report .print-header h1{color:#fff!important}.report .print-header p{color:#e1e3e7!important}}
+@media(max-width:620px){.print-header{flex-wrap:wrap}.print-header .print-logo{width:72px;height:72px;flex-basis:72px}.print-header .print-brand-copy h1{font-size:19px}.print-header .print-brand-copy p{font-size:13px}.print-header .print-tag{max-width:none;text-align:left;width:100%;padding-left:88px}}
+</style></head>
 <body>
 <header class="no-print"><img class="brand-logo" src="https://raw.githubusercontent.com/Molinko1/molinko-inspection/main/IMG-20260803-WA0014.jpg" alt="Molinko Autotech logo"><div><h1>MOLINKO AUTOTECH</h1><p>Vehicle Inspection & Assessment</p></div></header>
 <main class="wrap">
@@ -117,17 +128,6 @@ document.getElementById('date').value=new Date().toISOString().slice(0,10);
 let photoData=[];document.getElementById('photos').addEventListener('change',async e=>{photoData=[];const files=[...e.target.files].slice(0,12);const preview=document.getElementById('photoPreview');preview.innerHTML='';for(const f of files){if(!f.type.startsWith('image/'))continue;const data=await new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)});photoData.push({data,name:f.name});const img=document.createElement('img');img.src=data;img.alt=f.name;preview.appendChild(img)}});
 const val=id=>document.getElementById(id).value.trim();const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setupSignature(id){const c=document.getElementById(id),ctx=c.getContext('2d');const resize=()=>{const w=c.getBoundingClientRect().width,ratio=Math.max(window.devicePixelRatio||1,1);c.width=Math.round(w*ratio);c.height=Math.round(145*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#17191e'};resize();window.addEventListener('resize',resize);let drawing=false,last=null;const point=e=>{const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};c.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;last=point(e);c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(last.x,last.y)});c.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});const stop=()=>{drawing=false;last=null};c.addEventListener('pointerup',stop);c.addEventListener('pointercancel',stop);c.addEventListener('lostpointercapture',stop)}function clearSignature(id){const c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}function signatureImage(id){const c=document.getElementById(id),ctx=c.getContext('2d'),d=ctx.getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i]!==0)return c.toDataURL('image/png');return ''}setupSignature('inspectorSignature');setupSignature('customerSignature');
-.print-header{background:#17191e;color:#fff;border-bottom:5px solid #d71920;border-radius:7px;padding:13px 16px;gap:16px;align-items:center;min-height:112px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.print-header .print-logo{width:92px;height:92px;object-fit:contain;flex:0 0 92px;background:#08090c;border-radius:7px}
-.print-brand-copy{flex:1;min-width:0}
-.print-header .print-brand-copy h1{font-size:24px;letter-spacing:1px;color:#fff;margin:0 0 3px}
-.print-header .print-brand-copy p{font-size:16px;color:#e1e3e7;margin:0 0 5px}
-.print-header .print-brand-copy span{font-size:8px;letter-spacing:1.4px;color:#f2a4a7;font-weight:bold}
-.print-header .print-tag{color:#fff;font-size:9px;line-height:1.7;text-align:right;max-width:145px;overflow-wrap:anywhere}
-.print-header .print-tag span{color:#e1e3e7}
-@media print{.report .print-header{display:flex!important;visibility:visible!important;position:relative!important;break-inside:avoid!important;background:#17191e!important;color:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.report .print-header h1{color:#fff!important}.report .print-header p{color:#e1e3e7!important}}
-@media(max-width:620px){.print-header{flex-wrap:wrap}.print-header .print-logo{width:72px;height:72px;flex-basis:72px}.print-header .print-brand-copy h1{font-size:19px}.print-header .print-brand-copy p{font-size:13px}.print-header .print-tag{max-width:none;text-align:left;width:100%;padding-left:88px}}
-
 function makePDF(){
 const type=val('inspectionType')==='pre'?'PRE-PURCHASE INSPECTION':'GENERAL VEHICLE INSPECTION';
 document.getElementById('rType').textContent=type;
