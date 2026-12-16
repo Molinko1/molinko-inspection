@@ -125,6 +125,7 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial
 </div></div>
 <div class="card"><h3>2. Vehicle information</h3><div class="grid">
 <div class="field"><label>Make</label><input id="make" placeholder="Toyota"></div><div class="field"><label>Model / trim</label><input id="model" placeholder="Camry XLE"></div>
+<div class="field"><label>Exterior colour</label><input id="exteriorColor" placeholder="e.g. White"></div><div class="field"><label>Interior colour</label><input id="interiorColor" placeholder="e.g. Beige"></div>
 <div class="field"><label>Year</label><input id="year" placeholder="2018" inputmode="numeric"></div><div class="field"><label>Registration number</label><input id="plate" placeholder="ABC-123-XY"></div>
 <div class="field"><label>VIN / chassis number</label><input id="vin" placeholder="Vehicle identification number"></div><div class="field"><label>Odometer reading (km)</label><input id="mileage" placeholder="e.g. 85,000" inputmode="numeric"></div>
 <div class="field"><label>Engine / fuel type</label><input id="engine" placeholder="2.5L petrol"></div><div class="field"><label>Transmission</label><select id="transmission"><option value="">Select</option><option>Automatic</option><option>Manual</option><option>CVT</option><option>Other</option></select></div>
@@ -173,7 +174,7 @@ html+=`<div class="report-section ${sectionClass}"><h3>${esc(title)}</h3><div cl
 const vehicle=[val('year'),val('make'),val('model')].filter(Boolean).join(' ');
 html+=`<div class="report-title-band"><img class="report-brand-logo" src="https://raw.githubusercontent.com/Molinko1/molinko-inspection/main/IMG-20260803-WA0014.jpg" alt="Molinko Autotech logo"><div><span class="report-kicker">MOLINKO AUTOTECH · INSPECTION SERVICES</span><h2>VEHICLE CONDITION REPORT</h2><p>Professional inspection findings and maintenance assessment</p></div><div class="report-vehicle">${esc(vehicle)||'Vehicle details pending'}<small>${esc(val('plate')||'Registration not provided')}</small></div></div>`;
 section('CUSTOMER & INSPECTION DETAILS',[['Customer',val('customer')],['Phone',val('phone')],['Inspection date',val('date')],['Inspector',val('inspector')],['Location',val('location')],['Report reference',val('reference')]]);
-section('VEHICLE INFORMATION',[['Make',val('make')],['Model / trim',val('model')],['Year',val('year')],['Registration',val('plate')],['VIN / Chassis',val('vin')],['Odometer (km)',val('mileage')],['Engine / Fuel',val('engine')],['Transmission',val('transmission')]]);
+section('VEHICLE INFORMATION',[['Make',val('make')],['Model / trim',val('model')],['Exterior colour',val('exteriorColor')],['Interior colour',val('interiorColor')],['Year',val('year')],['Registration',val('plate')],['VIN / Chassis',val('vin')],['Odometer (km)',val('mileage')],['Engine / Fuel',val('engine')],['Transmission',val('transmission')]]);
 let counts={'Good':0,'Fair':0,'Needs attention':0,'Not checked':0,'Not applicable':0};
 itemNames.forEach((n,i)=>{const v=val('i'+(i+1));if(counts[v]!==undefined)counts[v]++;});
 html+=`<div class="report-section"><h3>INSPECTION STATUS SUMMARY</h3><div class="status-summary">
