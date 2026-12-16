@@ -80,6 +80,36 @@ body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-family:Arial
 .print-header .print-tag span{color:#e1e3e7}
 @media print{.report .print-header{display:flex!important;visibility:visible!important;position:relative!important;break-inside:avoid!important;background:#17191e!important;color:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}.report .print-header h1{color:#fff!important}.report .print-header p{color:#e1e3e7!important}}
 @media(max-width:620px){.print-header{flex-wrap:wrap}.print-header .print-logo{width:72px;height:72px;flex-basis:72px}.print-header .print-brand-copy h1{font-size:19px}.print-header .print-brand-copy p{font-size:13px}.print-header .print-tag{max-width:none;text-align:left;width:100%;padding-left:88px}}
+
+/* Print layout: print only the finished report, not the data-entry form. */
+@media print{
+  @page{size:A4;margin:7mm}
+  body{margin:0!important;font-size:9px!important}
+  .wrap{max-width:none!important;margin:0!important;padding:0!important}
+  .wrap>.card,.wrap>.intro,.wrap>.footer-note,header.no-print{display:none!important}
+  .report{display:block!important;margin:0!important;padding:0!important}
+  .report-title-band{display:none!important}
+  .report .print-header{margin:0 0 5px!important;padding:7px 10px!important;min-height:0!important;height:74px!important;border-radius:3px!important}
+  .report .print-header .print-logo{width:58px!important;height:58px!important;flex:0 0 58px!important}
+  .report .print-header .print-brand-copy h1{font-size:17px!important;margin:0!important}
+  .report .print-header .print-brand-copy p{font-size:10px!important;margin:0!important}
+  .report .print-header .print-brand-copy span{font-size:6px!important}
+  .report .print-header .print-tag{font-size:7px!important;line-height:1.35!important}
+  .report-section{margin:4px 0!important;padding:0!important;break-inside:avoid}
+  .report-section h3{font-size:9px!important;padding:4px 6px!important;margin:0 0 3px!important}
+  .report-line{gap:2px!important}
+  .report-value{font-size:7.5px!important;padding:2px 4px!important;line-height:1.25!important}
+  .report-label{font-size:7.5px!important}
+  .status-summary{gap:4px!important}
+  .status-tile{padding:4px!important}
+  .status-tile strong{font-size:13px!important}
+  .status-tile span{font-size:7px!important}
+  .report-group{margin:4px 0 2px!important;padding:3px 5px!important;font-size:8px!important}
+  .report-check-grid{gap:2px!important}
+  .report-check{padding:3px!important}
+  .report-check strong,.report-check p{font-size:7px!important}
+  .report-check .status-chip{font-size:6px!important;padding:2px 3px!important}
+}
 </style></head>
 <body>
 <header class="no-print"><img class="brand-logo" src="https://raw.githubusercontent.com/Molinko1/molinko-inspection/main/IMG-20260803-WA0014.jpg" alt="Molinko Autotech logo"><div><h1>MOLINKO AUTOTECH</h1><p>Vehicle Inspection & Assessment</p></div></header>
@@ -134,7 +164,8 @@ document.getElementById('rRef').textContent=val('reference')?'REF: '+val('refere
 document.getElementById('rDate').textContent=val('date');
 let html='';
 function section(title,rows){
-html+=`<div class="report-section"><h3>${esc(title)}</h3><div class="report-line">${rows.map(([a,b])=>`<div class="report-value"><span class="report-label">${esc(a)}: </span>${esc(b)||'—'}</div>`).join('')}</div></div>`;
+const sectionClass=title==='CUSTOMER & INSPECTION DETAILS'?'customer-details':title==='VEHICLE INFORMATION'?'vehicle-details':'';
+html+=`<div class="report-section ${sectionClass}"><h3>${esc(title)}</h3><div class="report-line">${rows.map(([a,b])=>`<div class="report-value"><span class="report-label">${esc(a)}: </span>${esc(b)||'—'}</div>`).join('')}</div></div>`;
 }
 const vehicle=[val('year'),val('make'),val('model')].filter(Boolean).join(' ');
 html+=`<div class="report-title-band"><img class="report-brand-logo" src="https://raw.githubusercontent.com/Molinko1/molinko-inspection/main/IMG-20260803-WA0014.jpg" alt="Molinko Autotech logo"><div><span class="report-kicker">MOLINKO AUTOTECH · INSPECTION SERVICES</span><h2>VEHICLE CONDITION REPORT</h2><p>Professional inspection findings and maintenance assessment</p></div><div class="report-vehicle">${esc(vehicle)||'Vehicle details pending'}<small>${esc(val('plate')||'Registration not provided')}</small></div></div>`;
@@ -148,7 +179,7 @@ html+=`<div class="report-section"><h3>INSPECTION STATUS SUMMARY</h3><div class=
 <div class="status-tile status-attention"><strong>${counts['Needs attention']}</strong><span>Needs attention</span></div>
 <div class="status-tile status-neutral"><strong>${counts['Not checked']}</strong><span>Not checked</span></div>
 </div></div>`;
-html+='<div class="report-section"><h3>DETAILED INSPECTION CHECKLIST</h3>';
+html+='<div class="report-section detailed-checklist"><h3>DETAILED INSPECTION CHECKLIST</h3>';
 let idx=0;
 Object.entries(groups).forEach(([group,items])=>{
 html+=`<h4 class="report-group">${esc(group)}</h4><div class="report-check-grid">`;
